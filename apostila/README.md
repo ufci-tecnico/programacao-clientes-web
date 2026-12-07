@@ -14,15 +14,15 @@ Comece pela **Introdução**. Ela explica como a fábrica trabalha (Scrum, squad
 | --- | --- |
 | [Introdução](00-introducao.md) | A fábrica: métodos ágeis, Scrum, squads, requisitos, testes e o tutorial de Git e GitHub |
 | [Aula 1](aula-01-primeiros-passos.md) | Primeiros passos: o JavaScript entra na página |
-| Aula 2 *(em preparação)* | Textos (strings) e funções úteis para a caixa de ferramentas |
-| Aula 3 *(em preparação)* | Tipos de dados |
-| Aula 4 *(em preparação)* | Tomando decisões: condicionais |
-| Aula 5 *(em preparação)* | O DOM: conversando com a página |
-| Aula 6 *(em preparação)* | Eventos e formulários |
-| Aula 7 *(em preparação)* | Arrays e objetos |
-| Aula 8 *(em preparação)* | Laços de repetição |
-| Aula 9 *(em preparação)* | Guia da maratona relâmpago: o primeiro sprint |
-| Aula 10 *(em preparação)* | Funções de alta ordem e callbacks |
+| [Aula 2](aula-02-textos-e-funcoes.md) | Textos (strings) e funções úteis para a caixa de ferramentas |
+| [Aula 3](aula-03-tipos-de-dados.md) | Tipos de dados |
+| [Aula 4](aula-04-condicionais.md) | Tomando decisões: condicionais |
+| [Aula 5](aula-05-dom.md) | O DOM: conversando com a página |
+| [Aula 6](aula-06-eventos-e-formularios.md) | Eventos e formulários |
+| [Aula 7](aula-07-arrays-e-objetos.md) | Arrays e objetos |
+| [Aula 8](aula-08-lacos.md) | Laços de repetição |
+| [Aula 9](aula-09-guia-da-maratona.md) | Guia da maratona relâmpago: o primeiro sprint |
+| [Aula 10](aula-10-funcoes-de-alta-ordem.md) | Funções de alta ordem e callbacks |
 
 A data de cada aula está no calendário da sua turma, em `turmas/<ano>/atividades/README.md`.
 
