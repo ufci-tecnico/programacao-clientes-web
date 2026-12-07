@@ -1,0 +1,15 @@
+{
+  "ano": 0,
+  "tema": "",
+  "repositorio": "ORGANIZACAO/programacao-clientes-web",
+  "professor": "USUARIO-DO-PROFESSOR",
+  "trimestres": [
+    { "numero": 1, "inicio": "AAAA-MM-DD", "fim": "AAAA-MM-DD", "meta": { "funcoes": 25, "comExemplo": 100, "testadas": 0 } },
+    { "numero": 2, "inicio": "AAAA-MM-DD", "fim": "AAAA-MM-DD", "meta": { "funcoes": 45, "comExemplo": 100, "testadas": 100 } },
+    { "numero": 3, "inicio": "AAAA-MM-DD", "fim": "AAAA-MM-DD", "meta": { "funcoes": 60, "comExemplo": 100, "testadas": 100 } }
+  ],
+  "encontros": 0,
+  "calendario": [],
+  "squads": [],
+  "alunos": [{ "github": "usuario-do-github", "squad": "nome-da-squad" }]
+}

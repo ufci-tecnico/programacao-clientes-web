@@ -1,0 +1,22 @@
+{
+  "name": "programacao-clientes-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Repositório da disciplina Programação de Clientes Web — UFCIRJ Nova Friburgo: apostila, caixa de ferramentas e uma pasta por turma",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint caixa scripts",
+    "catalogo": "node scripts/catalogo.js",
+    "painel": "node scripts/painel.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "vitest": "^5.1.2"
+  }
+}
