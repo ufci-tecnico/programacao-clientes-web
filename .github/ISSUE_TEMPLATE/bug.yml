@@ -1,0 +1,45 @@
+name: Relato de bug
+description: Algo não funciona como deveria.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: onde
+    attributes:
+      label: Onde está o bug
+      description: Função da caixa, laboratório, sistema ou apostila.
+      placeholder: "caixa/validacao/validarCPF.js"
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Chamar validarCPF('111.111.111-11')
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que era esperado
+    validations:
+      required: true
+  - type: textarea
+    id: obtido
+    attributes:
+      label: O que aconteceu
+    validations:
+      required: true
+  - type: dropdown
+    id: severidade
+    attributes:
+      label: Severidade
+      options:
+        - "Crítica: impede o uso do sistema"
+        - "Alta: resultado errado, sem alternativa"
+        - "Média: resultado errado, com alternativa"
+        - "Baixa: detalhe visual ou de texto"
+    validations:
+      required: true

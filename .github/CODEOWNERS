@@ -1,0 +1,26 @@
+# Quem precisa aprovar mudanças em cada parte do repositório.
+# Troque USUARIO-DO-PROFESSOR pelo seu usuário do GitHub.
+# A regra da main exige a aprovação do dono do código ("require_code_owner_review"): o que estiver
+# listado aqui só entra com o OK de quem está à direita. O que não está listado segue a regra geral
+# (1 aprovação de um colega + testes passando).
+
+# Configuração, automações e conteúdo permanente: só o professor aprova.
+/.github/            rafaelescalfoni
+/scripts/            rafaelescalfoni
+/package.json        rafaelescalfoni
+/package-lock.json   rafaelescalfoni
+/apostila/           rafaelescalfoni
+/docs/               rafaelescalfoni
+/turmas/README.md    rafaelescalfoni
+/turmas/_modelo/     rafaelescalfoni
+
+# Arquivos da turma atual que só o professor muda.
+/turmas/*/turma.json      rafaelescalfoni
+/turmas/*/README.md       rafaelescalfoni
+/turmas/*/atividades/     rafaelescalfoni
+
+# Turmas encerradas ficam congeladas: acrescente uma linha por ano, no fim de cada ano letivo.
+# /turmas/2027/   rafaelescalfoni
+
+# Guardiões dos módulos da caixa (uma squad por módulo, trocando a cada trimestre).
+# Exemplo: /caixa/validacao/ @ORGANIZACAO/squad-ipe

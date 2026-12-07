@@ -1,0 +1,41 @@
+name: Nova função para a caixa
+description: Proponha uma função para a caixa de ferramentas da turma.
+title: "[Caixa] "
+labels: ["caixa", "nova-funcao"]
+body:
+  - type: markdown
+    attributes:
+      value: "Antes de propor, confira no catálogo (`npm run catalogo`) se já existe algo parecido. Melhorar uma função existente também vale!"
+  - type: input
+    id: nome
+    attributes:
+      label: Nome da função
+      placeholder: "mascaraCEP"
+    validations:
+      required: true
+  - type: dropdown
+    id: modulo
+    attributes:
+      label: Módulo
+      options: [formatacao, validacao, listas, dom, api, armazenamento, tempo]
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que ela faz e onde vai ser usada
+    validations:
+      required: true
+  - type: textarea
+    id: exemplo
+    attributes:
+      label: Exemplo de uso
+      render: js
+      placeholder: "mascaraCEP('28610000') // '28610-000'"
+    validations:
+      required: true
+  - type: input
+    id: responsavel
+    attributes:
+      label: Quem vai implementar
+      placeholder: "@seu-usuario"

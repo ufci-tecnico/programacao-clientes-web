@@ -1,0 +1,24 @@
+# Robô de integração contínua: roda o padrão de código e os testes em todo pull request.
+# Um pull request só pode ser mesclado na main se este job ("testes") passar.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  testes:
+    name: testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Padrão de código (ESLint)
+        run: npm run lint
+      - name: Testes (Vitest)
+        run: npm test

@@ -1,0 +1,42 @@
+name: Ticket (história de usuário)
+description: Uma tarefa para a fábrica, escrita do ponto de vista do cliente.
+title: "[Ticket] "
+labels: ["ticket"]
+body:
+  - type: input
+    id: turma
+    attributes:
+      label: Turma (ano)
+      placeholder: "Ex.: 2027"
+    validations:
+      required: true
+  - type: input
+    id: encontro
+    attributes:
+      label: Encontro
+      placeholder: "Ex.: 5"
+    validations:
+      required: true
+  - type: textarea
+    id: historia
+    attributes:
+      label: História de usuário
+      description: "Como <quem>, quero <o quê>, para <por quê>."
+      placeholder: "Como vendedora da confecção, quero cadastrar clientes com CPF válido, para emitir notas sem erro."
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      description: Como o cliente vai saber que está pronto. Um por linha.
+      placeholder: |
+        - [ ] O formulário não envia com CPF inválido
+        - [ ] A mensagem de erro aparece embaixo do campo
+    validations:
+      required: true
+  - type: dropdown
+    id: estimativa
+    attributes:
+      label: Estimativa (planning poker)
+      options: ["1", "2", "3", "5", "8", "13", "?"]

@@ -1,0 +1,57 @@
+# Painel PÚBLICO da turma: toda quinta-feira às 18h (horário de Brasília), depois da aula.
+# Mostra só indicadores coletivos (o repositório é público e os alunos são menores de idade).
+# O painel individual roda no repositório privado do professor: veja docs/GUIA-DO-PROFESSOR.md.
+# Publica na branch "painel": uma pasta por turma (2027/, 2028/…) e o README com a turma atual.
+name: Painel da turma
+
+on:
+  schedule:
+    - cron: "0 21 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  painel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Descobre a turma atual (o ano mais recente em turmas/)
+        run: echo "ANO=$(ls turmas | grep -E '^[0-9]{4}$' | sort | tail -1)" >> "$GITHUB_ENV"
+
+      - name: Recupera a branch "painel" (com os anos anteriores)
+        run: |
+          git clone -q --branch painel "https://github.com/${{ github.repository }}.git" /tmp/branch-painel 2>/dev/null \
+            || (mkdir -p /tmp/branch-painel && git -C /tmp/branch-painel init -q -b painel)
+          mkdir -p "/tmp/branch-painel/$ANO"
+          touch "/tmp/branch-painel/$ANO/historico.csv"
+
+      - name: Gera o painel público
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/painel.js --turma "$ANO" --saida "/tmp/branch-painel/$ANO" --historico "/tmp/branch-painel/$ANO/historico.csv"
+
+      - name: Mostra o painel no resumo desta execução
+        run: cat "/tmp/branch-painel/$ANO/painel.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publica na branch "painel"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd /tmp/branch-painel
+          cp "$ANO/painel.md" README.md
+          git config user.name "painel-da-turma[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "painel $ANO: $(date +%F)" || echo "Nada mudou."
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" painel
