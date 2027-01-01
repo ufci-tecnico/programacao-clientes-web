@@ -1,4 +1,4 @@
-# Painel da turma 2028 — 2026-12-25
+# Painel da turma 2028 — 2027-01-01
 
 3º trimestre · 0 de 0 encontros realizados · 1 alunos
 
@@ -33,6 +33,7 @@ A caixa de ferramentas é de todos: estas metas só são atingidas se a turma in
 | 2026-12-11 | 0 | 0% | 0% | 0 | 0 | 0 | 0 | 0 |
 | 2026-12-18 | 0 | 0% | 0% | 0 | 0 | 0 | 0 | 0 |
 | 2026-12-25 | 0 | 0% | 0% | 0 | 0 | 0 | 0 | 0 |
+| 2027-01-01 | 0 | 0% | 0% | 0 | 0 | 0 | 0 | 0 |
 
 ## Funções criadas pela turma 2028
 
